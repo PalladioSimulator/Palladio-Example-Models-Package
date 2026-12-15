@@ -17,30 +17,6 @@
 	<build>
 		<plugins>
 			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-scm-plugin</artifactId>
-				<version>1.13.0</version>
-				<executions>
-					<execution>
-						<id>download-svn-case-studies</id>
-						<phase>generate-resources</phase>
-						<goals>
-							<goal>export</goal>
-						</goals>
-						<configuration>
-							<exportDirectory>${project.basedir}/target/examples/SVN-CaseStudies-MediaStore3</exportDirectory>
-							<connectionUrl>scm:svn:https://svnserver.informatik.kit.edu/i43/svn/code/CaseStudies/MediaStore3/trunk/Model</connectionUrl>
-						</configuration>
-					</execution>
-				</executions>
-				
-				<configuration>
-					<username>anonymous</username> 
-					<password>anonymous</password> 
-					<connectionType>connection</connectionType> 
-				</configuration>
-			</plugin>
-			<plugin>
 				<groupId>com.googlecode.maven-download-plugin</groupId>
 				<artifactId>download-maven-plugin</artifactId>
 				<version>1.6.8</version>
@@ -84,6 +60,19 @@
 							<outputDirectory>${project.build.directory}/examples/</outputDirectory>
 						</configuration>
 					</execution>
+					<execution>
+						<id>download-palladio-casestudies-mediastore3</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>wget</goal>
+						</goals>
+						<configuration>
+							<url>https://github.com/PalladioSimulator/Palladio-CaseStudies-MediaStore3/archive/master.zip</url>
+							<unpack>true</unpack>
+							<skipCache>true</skipCache>
+							<outputDirectory>${project.build.directory}/examples/</outputDirectory>
+						</configuration>
+					</execution>
 				</executions>
 			</plugin>
 			<plugin>
@@ -117,7 +106,7 @@
 						<property>
 							<name>examples_sources</name>
 							<value>
-								MediaStore3::${project.basedir}/target/examples/SVN-CaseStudies-MediaStore3
+								MediaStore3::${project.basedir}/target/examples/Palladio-CaseStudies-MediaStore3-master
 								Palladio-Example-Models::${project.basedir}/target/examples/Palladio-Example-Models-master
 								Palladio-Analyzer-SimuLizar::${project.basedir}/target/examples/Palladio-Analyzer-SimuLizar-master/bundles/ExampleModels
 								Palladio-Addon-ArchitecturalTemplates::${project.basedir}/target/examples/Palladio-Addon-ArchitecturalTemplates-master/misc
